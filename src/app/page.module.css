@@ -1,263 +1,262 @@
 .main {
   min-height: 100vh;
+  background-color: #09090B;
+  color: #EDEDED;
+  font-family: var(--font-geist-sans), sans-serif;
   display: flex;
-  align-items: center;
   justify-content: center;
   padding: 4rem 2rem;
-  background-color: #000;
-  position: relative;
-  overflow-x: hidden;
 }
 
-.ambientLight {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 80vw;
-  height: 80vh;
-  background: radial-gradient(circle at center, rgba(139, 92, 246, 0.08) 0%, transparent 60%);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.bentoContainer {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: minmax(200px, auto);
-  gap: 1.5rem;
-  max-width: 1200px;
+.container {
+  max-width: 800px;
   width: 100%;
-  z-index: 10;
-}
-
-.bentoCard {
-  background: rgba(20, 20, 20, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 24px;
-  padding: 2.5rem;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  gap: 4rem;
 }
 
-.bentoCard:hover {
-  border-color: rgba(255, 255, 255, 0.15);
-  transform: translateY(-2px);
-}
-
-/* Specific Card Placements */
-.heroCard {
-  grid-column: span 3;
-  grid-row: span 2;
-  justify-content: center;
-  background: radial-gradient(circle at top left, rgba(20, 20, 22, 1) 0%, rgba(10, 10, 12, 1) 100%);
-}
-
-.quickStartCard {
-  grid-column: span 1;
-  grid-row: span 2;
-  background: rgba(15, 15, 15, 0.8);
-}
-
-.featureCard {
-  grid-column: span 1;
-  grid-row: span 1;
-}
-
-.linksCard {
-  grid-column: span 4;
+/* Hero Section */
+.hero {
   display: flex;
-  flex-direction: row;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  padding: 1.5rem 2.5rem;
+  text-align: center;
+  margin-top: 4rem;
 }
 
-/* Typography & Content */
-.badge {
-  display: inline-block;
-  padding: 0.4rem 1.2rem;
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
-  border-radius: 99px;
-  font-size: 1rem;
-  font-weight: 800;
+.logoWrapper {
+  width: 120px;
+  height: 120px;
   margin-bottom: 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  letter-spacing: -0.05em;
+  border-radius: 28px;
+  box-shadow: 0 0 40px rgba(239, 68, 68, 0.15);
+  background: #09090B;
+}
+
+.logoSvg {
+  width: 100%;
+  height: 100%;
 }
 
 .title {
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  font-weight: 700;
-  line-height: 1.05;
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 800;
   letter-spacing: -0.04em;
-  color: #fff;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
+  color: #EDEDED;
 }
 
 .subtitle {
-  font-size: clamp(1.1rem, 2vw, 1.25rem);
-  color: #a1a1aa;
-  max-width: 600px;
-  line-height: 1.6;
+  font-size: clamp(1.2rem, 2vw, 1.4rem);
+  color: #A1A1AA;
   margin-bottom: 3rem;
+  font-weight: 400;
+  max-width: 500px;
 }
 
-.bentoCard h3 {
-  font-size: 1.2rem;
-  color: #fff;
-  margin-bottom: 0.75rem;
-  font-weight: 600;
-}
-
-.bentoCard p {
-  color: #a1a1aa;
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-/* Install Box */
 .installBox {
   display: inline-flex;
   align-items: center;
-  background: #000;
+  background: #18181B; /* slightly lighter than bg */
   border: 1px solid rgba(255, 255, 255, 0.1);
   padding: 0.5rem 0.5rem 0.5rem 1.25rem;
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.2s;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
 }
 
 .installBox:hover {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: #EF4444;
+  box-shadow: 0 8px 32px rgba(239, 68, 68, 0.1);
 }
 
 .prompt {
-  color: #555;
+  color: #EF4444;
   margin-right: 0.75rem;
-  font-family: monospace;
+  font-family: var(--font-geist-mono), monospace;
 }
 
 .command {
-  color: #e2e8f0;
-  font-family: monospace;
-  font-size: 1rem;
+  color: #EDEDED;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 1.1rem;
   margin-right: 2rem;
 }
 
 .copyBtn {
   background: rgba(255, 255, 255, 0.1);
   border: none;
-  color: #fff;
-  padding: 0.5rem 1rem;
+  color: #EDEDED;
+  padding: 0.6rem 1.2rem;
   border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
 
 .installBox:hover .copyBtn {
-  background: rgba(255, 255, 255, 0.2);
+  background: #EF4444;
+  color: #fff;
 }
 
-/* Quick Start Block */
-.commandBlock {
-  margin-top: 1.5rem;
+/* Divider */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
 }
 
-.commandBlock p {
-  font-size: 0.85rem;
-  color: #a1a1aa;
-  margin-bottom: 0.5rem;
+/* Sections */
+.sectionTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #EDEDED;
+  margin-bottom: 2rem;
+  text-align: center;
 }
 
-.commandBlock code {
-  display: block;
-  background: #000;
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.9rem;
-  color: #a78bfa;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+/* Quick Start */
+.commandsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
 }
 
-/* Icons */
-.iconBox {
-  width: 48px;
-  height: 48px;
-  background: rgba(255, 255, 255, 0.05);
+.cmdCard {
+  background: #18181B;
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.cmdCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.cmdHeader {
+  color: #A1A1AA;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.cmdCard code {
+  color: #EF4444;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 1rem;
+}
+
+/* Features */
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.featureItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: rgba(24, 24, 27, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+  transition: background 0.2s;
+}
+
+.featureItem:hover {
+  background: rgba(24, 24, 27, 0.8);
+}
+
+.iconBox {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  margin-bottom: 1.5rem;
+  color: #EF4444;
 }
 
 .iconBox svg {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
 }
 
-/* Footer Links */
+.featureItem h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #EDEDED;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.featureItem p {
+  color: #A1A1AA;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding-bottom: 2rem;
+}
+
 .footerLinks {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .footerLinks a {
-  color: #fff;
+  color: #A1A1AA;
   text-decoration: none;
   font-weight: 500;
   font-size: 0.95rem;
-  transition: opacity 0.2s;
+  transition: color 0.2s;
 }
 
 .footerLinks a:hover {
-  opacity: 0.7;
+  color: #EDEDED;
 }
 
 .separator {
-  color: #444;
+  color: #3F3F46;
+}
+
+.copyright {
+  color: #52525B;
+  font-size: 0.85rem;
 }
 
 /* Responsive */
-@media (max-width: 1024px) {
-  .bentoContainer {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .heroCard {
-    grid-column: span 2;
-  }
-  .quickStartCard {
-    grid-column: span 2;
-    grid-row: span 1;
-  }
-  .linksCard {
-    grid-column: span 2;
-  }
-}
-
 @media (max-width: 768px) {
-  .bentoContainer {
+  .featuresGrid {
     grid-template-columns: 1fr;
   }
-  .heroCard, .featureCard, .quickStartCard, .linksCard {
-    grid-column: 1fr;
-  }
   .installBox {
+    flex-direction: column;
+    padding: 1rem;
+    gap: 1rem;
     width: 100%;
-    justify-content: space-between;
+  }
+  .command {
+    margin-right: 0;
+  }
+  .copyBtn {
+    width: 100%;
   }
 }
