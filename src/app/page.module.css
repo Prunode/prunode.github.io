@@ -1,64 +1,64 @@
 .main {
   height: 100dvh;
   width: 100vw;
-  background-color: #09090B;
+  background-color: #27272A; /* This acts as the border color between grid items */
   color: #EDEDED;
   font-family: var(--font-geist-sans), sans-serif;
-  overflow: hidden; /* strictly scroll-free */
+  overflow: hidden; /* NO scrolling ever */
+  
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-rows: 1fr 1fr 60px;
+  gap: 1px; /* Creates perfectly sharp 1px borders between all boxes */
+}
+
+/* Base style for all sections to eliminate blank spaces */
+.box {
+  background-color: #09090B;
   display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+  container-type: size; /* Crucial for text scaling */
+}
+
+/* HERO (Middle span) */
+.hero {
+  grid-column: 2 / 3;
+  grid-row: 1 / 3;
+  align-items: center;
+  text-align: center;
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
-}
-
-.container {
   width: 100%;
-  height: 100%;
-  max-width: 1200px;
-  max-height: 900px;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 1rem;
 }
 
-/* HEADER */
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: rgba(24, 24, 27, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  padding: 1.5rem 2rem;
-  border-radius: 20px;
+.logoSvg {
+  width: min(12cqh, 12cqw); /* Scales perfectly with container */
+  height: min(12cqh, 12cqw);
+  margin-bottom: 2cqh;
+  border-radius: 20%;
+  box-shadow: 0 0 40px rgba(239, 68, 68, 0.15);
 }
 
-.headerTitle {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-.logoBox {
-  width: 60px;
-  height: 60px;
-}
-
-.logoBox svg {
-  width: 100%;
-  height: 100%;
-}
-
-.titleGroup h1 {
-  font-size: 2.2rem;
+.title {
+  font-size: clamp(2rem, 8cqw, 5rem);
   font-weight: 800;
   line-height: 1;
-  margin-bottom: 0.25rem;
   letter-spacing: -0.04em;
+  margin-bottom: 1cqh;
 }
 
-.titleGroup p {
-  font-size: 1rem;
+.subtitle {
+  font-size: clamp(0.9rem, 2.5cqw, 1.2rem);
   color: #A1A1AA;
+  margin-bottom: 4cqh;
+  max-width: 80%;
 }
 
 .installBox {
@@ -70,6 +70,8 @@
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.2s;
+  width: max-content;
+  max-width: 90%;
 }
 
 .installBox:hover {
@@ -84,8 +86,11 @@
 
 .command {
   font-family: var(--font-geist-mono), monospace;
-  font-size: 1rem;
+  font-size: clamp(0.8rem, 2cqw, 1rem);
   margin-right: 1.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .copyBtn {
@@ -94,122 +99,97 @@
   color: #fff;
   padding: 0.5rem 1rem;
   border-radius: 8px;
-  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-}
-
-/* CONTENT GRID */
-.contentGrid {
-  display: grid;
-  grid-template-columns: 1fr 2.5fr;
-  gap: 1rem;
-  min-height: 0; /* allows children to shrink and not overflow */
-}
-
-/* CARD GENERAL */
-.card {
-  background: rgba(24, 24, 27, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 20px;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.card h2 {
-  font-size: 1.25rem;
-  margin-bottom: 1rem;
-  color: #EDEDED;
-}
-
-/* QUICK START */
-.cmdList {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  justify-content: center;
-  flex: 1;
-}
-
-.cmdItem {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.cmdItem span {
-  font-size: 0.85rem;
-  color: #A1A1AA;
-}
-
-.cmdItem code {
-  background: #18181B;
-  color: #EF4444;
-  padding: 0.6rem 1rem;
-  border-radius: 8px;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-/* FEATURES */
-.features {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 1rem;
-}
-
-.features .card {
-  flex-direction: row;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.2rem;
-  transition: background 0.2s;
-}
-
-.features .card:hover {
-  background: rgba(239, 68, 68, 0.05);
-  border-color: rgba(239, 68, 68, 0.2);
-}
-
-.features .card svg {
-  width: 24px;
-  height: 24px;
-  color: #EF4444;
   flex-shrink: 0;
 }
 
-.features .card h3 {
-  font-size: 1.05rem;
-  font-weight: 600;
-  margin-bottom: 0.2rem;
+/* QUICK START (Left column) */
+.quickStart {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+  gap: 3cqh;
 }
 
-.features .card p {
-  font-size: 0.85rem;
+.boxTitle {
+  font-size: clamp(1.2rem, 5cqw, 2rem);
+  color: #EF4444;
+  margin-bottom: 1cqh;
+}
+
+.qsItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5cqh;
+}
+
+.qsItem span {
+  font-size: clamp(0.8rem, 3cqw, 1rem);
+  color: #A1A1AA;
+}
+
+.qsItem code {
+  background: #18181B;
+  color: #EF4444;
+  padding: 1cqh 1.5cqw;
+  border-radius: 8px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: clamp(0.7rem, 2.5cqw, 0.9rem);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  width: fit-content;
+}
+
+/* FEATURES (Right column) */
+.features {
+  grid-column: 3 / 4;
+  grid-row: 1 / 3;
+  gap: 3cqh;
+}
+
+.fItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.fIcon {
+  flex-shrink: 0;
+  width: clamp(24px, 5cqw, 36px);
+  height: clamp(24px, 5cqw, 36px);
+  color: #EF4444;
+}
+
+.fIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.fText h3 {
+  font-size: clamp(0.9rem, 3cqw, 1.1rem);
+  font-weight: 600;
+  margin-bottom: 0.2cqh;
+}
+
+.fText p {
+  font-size: clamp(0.75rem, 2.5cqw, 0.9rem);
   color: #A1A1AA;
   line-height: 1.4;
 }
 
-/* FOOTER */
+/* FOOTER (Bottom row) */
 .footer {
-  background: rgba(24, 24, 27, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 20px;
-  padding: 1rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1.5rem;
+  grid-column: 1 / 4;
+  grid-row: 3 / 4;
+  flex-direction: row;
+  justify-content: space-evenly;
+  padding: 0 1rem;
 }
 
 .footer a {
   color: #A1A1AA;
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: clamp(0.8rem, 2cqw, 1rem);
+  font-weight: 500;
   transition: color 0.2s;
 }
 
@@ -217,74 +197,77 @@
   color: #EDEDED;
 }
 
-.footer span {
-  color: #3F3F46;
-}
-
-/* RESPONSIVE FOR MOBILE (Must remain scroll-free) */
+/* RESPONSIVE FLUID LAYOUT FOR MOBILE */
+/* At smaller screens, we shift the grid to a vertical stack but STILL force 100dvh */
 @media (max-width: 900px) {
-  .header {
-    flex-direction: column;
-    padding: 1rem;
-    gap: 1rem;
-  }
-  .titleGroup h1 {
-    font-size: 1.5rem;
-  }
-  .titleGroup p {
-    font-size: 0.85rem;
-  }
-  .logoBox {
-    width: 40px;
-    height: 40px;
-  }
-  .installBox {
-    width: 100%;
-    justify-content: space-between;
-  }
-  
-  .contentGrid {
+  .main {
     grid-template-columns: 1fr;
-    grid-template-rows: min-content 1fr;
+    grid-template-rows: 40dvh 25dvh 35dvh 50px; /* Forces exactly 100dvh total */
   }
-  
-  .cmdList {
+
+  .box {
+    padding: 2cqh 2cqw; /* Tight padding */
+  }
+
+  /* 1. Hero goes top */
+  .hero {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+  }
+
+  .logoSvg {
+    width: 15cqh;
+    height: 15cqh;
+  }
+
+  .installBox {
+    padding: 0.3rem 0.3rem 0.3rem 0.8rem;
+  }
+
+  /* 2. Quick Start goes middle */
+  .quickStart {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
     flex-direction: row;
-    gap: 0.5rem;
-  }
-  .cmdItem code {
-    padding: 0.4rem 0.5rem;
-    font-size: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2cqw;
   }
   
-  .features {
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
+  .boxTitle {
+    display: none; /* Hide title to save space on mobile */
   }
-  .features .card {
-    padding: 0.75rem;
+
+  .qsItem {
+    flex: 1;
+    min-width: 40%;
+  }
+
+  /* 3. Features go next */
+  .features {
+    grid-column: 1 / 2;
+    grid-row: 3 / 4;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 1cqh 2cqw;
+  }
+
+  .fItem {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.5rem;
-  }
-  .features .card p {
-    display: none; /* Hide descriptions to save space */
+    gap: 0.5cqh;
   }
   
-  .footer {
-    padding: 0.75rem;
-    gap: 0.5rem;
+  .fText p {
+    /* Show all text, but force it to scale using cqw */
+    display: block; 
   }
-  .footer a {
-    font-size: 0.75rem;
-  }
-}
 
-@media (max-width: 450px) {
-  .cmdList {
-    flex-direction: column;
-  }
-  .features {
-    display: none; /* Hide features entirely on very tiny screens to avoid scrolling */
+  /* 4. Footer goes bottom */
+  .footer {
+    grid-column: 1 / 2;
+    grid-row: 4 / 5;
+    padding: 0;
   }
 }
