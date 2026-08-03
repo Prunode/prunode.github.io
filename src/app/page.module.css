@@ -1,231 +1,281 @@
 .main {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
-  background-color: #030303;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-geist-mono), monospace;
+  padding: 4rem 2rem;
+  background-color: #000;
+  position: relative;
+  overflow-x: hidden;
 }
 
-.particleBg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
-
-.grid {
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 50px 50px;
-  transform: perspective(500px) rotateX(60deg) translateY(0);
-  animation: gridMove 20s linear infinite;
-}
-
-@keyframes gridMove {
-  0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
-  100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
-}
-
-.glow {
-  position: absolute;
+.ambientLight {
+  position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 60vw;
-  height: 60vw;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 60%);
-  z-index: 1;
+  width: 80vw;
+  height: 80vh;
+  background: radial-gradient(circle at center, rgba(139, 92, 246, 0.08) 0%, transparent 60%);
+  z-index: 0;
+  pointer-events: none;
 }
 
-.interface {
-  position: relative;
-  z-index: 10;
+.bentoContainer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(200px, auto);
+  gap: 1.5rem;
+  max-width: 1200px;
   width: 100%;
-  max-width: 600px;
-  padding: 2rem;
+  z-index: 10;
+}
+
+.bentoCard {
+  background: rgba(20, 20, 20, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px;
+  padding: 2.5rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   display: flex;
   flex-direction: column;
-  gap: 4rem;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 }
 
-.content {
-  text-align: center;
+.bentoCard:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
 }
 
-.fadeIn {
-  animation: fadeIn 0.4s ease-out forwards;
+/* Specific Card Placements */
+.heroCard {
+  grid-column: span 3;
+  grid-row: span 2;
+  justify-content: center;
+  background: radial-gradient(circle at top left, rgba(20, 20, 22, 1) 0%, rgba(10, 10, 12, 1) 100%);
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+.featureCard {
+  grid-column: span 1;
+  grid-row: span 1;
 }
 
-.glitchText {
-  font-size: clamp(3rem, 10vw, 5rem);
-  font-weight: 900;
-  color: #fff;
-  letter-spacing: 0.1em;
-  margin-bottom: 1rem;
-  position: relative;
+.spanTwo {
+  grid-column: span 2;
+  flex-direction: row;
+  align-items: center;
+  gap: 2rem;
+}
+
+.linksCard {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2.5rem;
+}
+
+/* Typography & Content */
+.badge {
   display: inline-block;
+  padding: 0.4rem 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: #fff;
+  margin-bottom: 1.5rem;
 }
 
 .subtitle {
-  color: #888;
-  font-size: 1.1rem;
+  font-size: clamp(1.1rem, 2vw, 1.25rem);
+  color: #a1a1aa;
+  max-width: 600px;
+  line-height: 1.6;
+  margin-bottom: 3rem;
 }
 
-.viewTitle {
-  color: #a78bfa;
-  font-size: 2rem;
-  margin-bottom: 2rem;
-  text-align: left;
-}
-
-.featureList {
-  list-style: none;
-  padding: 0;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.featureList li {
+.bentoCard h3 {
   font-size: 1.2rem;
-  color: #ddd;
-  display: flex;
+  color: #fff;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.bentoCard p {
+  color: #a1a1aa;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Install Box */
+.installBox {
+  display: inline-flex;
   align-items: center;
-  gap: 1rem;
-  background: rgba(255, 255, 255, 0.02);
-  padding: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
-}
-
-.featureList span {
-  color: #a78bfa;
-  font-size: 0.9rem;
-}
-
-.codeBlock {
   background: #000;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  padding: 2rem;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 2rem;
-}
-
-.codeBlock code {
-  color: #4ade80;
-  font-size: 1.2rem;
-}
-
-.codeBlock code::before {
-  content: "$ ";
-  color: #888;
-}
-
-.successMsg {
-  color: #888;
-  font-style: italic;
-}
-
-.commandPalette {
-  background: rgba(10, 10, 10, 0.8);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 1rem;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(139, 92, 246, 0.2);
-  transform: translateY(20px);
-}
-
-.inputWrapper {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.5rem 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  margin-bottom: 0.5rem;
-}
-
-.prompt {
-  color: #a78bfa;
-  font-weight: bold;
-  font-size: 1.2rem;
-}
-
-.input {
-  background: transparent;
-  border: none;
-  color: #fff;
-  font-family: inherit;
-  font-size: 1.2rem;
-  width: 100%;
-  outline: none;
-}
-
-.input::placeholder {
-  color: #444;
-}
-
-.suggestions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding: 0.5rem;
-}
-
-.suggestions button {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  color: #aaa;
-  font-family: inherit;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
+  padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+  border-radius: 12px;
   cursor: pointer;
   transition: all 0.2s;
 }
 
-.suggestions button:hover {
-  background: rgba(139, 92, 246, 0.2);
-  color: #fff;
-  border-color: rgba(139, 92, 246, 0.5);
+.installBox:hover {
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
-@media (max-width: 600px) {
-  .interface {
-    padding: 1rem;
+.prompt {
+  color: #555;
+  margin-right: 0.75rem;
+  font-family: monospace;
+}
+
+.command {
+  color: #e2e8f0;
+  font-family: monospace;
+  font-size: 1rem;
+  margin-right: 2rem;
+}
+
+.copyBtn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.installBox:hover .copyBtn {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Icons */
+.iconBox {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  margin-bottom: 1.5rem;
+}
+
+.iconBox svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Visuals */
+.speedVisual {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  width: 100px;
+}
+
+.bar {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+  animation: shimmer 2s infinite;
+}
+
+.bar:nth-child(2)::after { animation-delay: 0.2s; }
+.bar:nth-child(3)::after { animation-delay: 0.4s; }
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Links */
+.linkButton {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: opacity 0.2s;
+}
+
+.linkButton:hover {
+  opacity: 0.7;
+}
+
+.arrow {
+  transition: transform 0.2s;
+}
+
+.linkButton:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .bentoContainer {
+    grid-template-columns: repeat(2, 1fr);
   }
-  .glitchText {
-    font-size: 2.5rem;
+  .heroCard {
+    grid-column: span 2;
   }
-  .featureList li {
-    font-size: 1rem;
-    padding: 0.75rem;
+  .spanTwo {
+    grid-column: span 2;
   }
-  .codeBlock {
-    padding: 1rem;
+}
+
+@media (max-width: 768px) {
+  .bentoContainer {
+    grid-template-columns: 1fr;
   }
-  .input {
-    font-size: 1rem;
+  .heroCard, .featureCard, .spanTwo, .linksCard {
+    grid-column: 1fr;
+  }
+  .spanTwo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .linksCard {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .installBox {
+    width: 100%;
+    justify-content: space-between;
   }
 }
