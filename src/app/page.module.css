@@ -1,75 +1,79 @@
 .main {
-  min-height: 100vh;
+  height: 100dvh;
+  width: 100vw;
   background-color: #09090B;
   color: #EDEDED;
   font-family: var(--font-geist-sans), sans-serif;
+  overflow: hidden; /* strictly scroll-free */
   display: flex;
+  align-items: center;
   justify-content: center;
-  padding: 4rem 2rem;
+  padding: 1rem;
 }
 
 .container {
-  max-width: 800px;
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 4rem;
+  height: 100%;
+  max-width: 1200px;
+  max-height: 900px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1rem;
 }
 
-/* Hero Section */
-.hero {
+/* HEADER */
+.header {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  text-align: center;
-  margin-top: 4rem;
+  background: rgba(24, 24, 27, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 1.5rem 2rem;
+  border-radius: 20px;
 }
 
-.logoWrapper {
-  width: 120px;
-  height: 120px;
-  margin-bottom: 2rem;
-  border-radius: 28px;
-  box-shadow: 0 0 40px rgba(239, 68, 68, 0.15);
-  background: #09090B;
+.headerTitle {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
 }
 
-.logoSvg {
+.logoBox {
+  width: 60px;
+  height: 60px;
+}
+
+.logoBox svg {
   width: 100%;
   height: 100%;
 }
 
-.title {
-  font-size: clamp(3rem, 6vw, 4.5rem);
+.titleGroup h1 {
+  font-size: 2.2rem;
   font-weight: 800;
+  line-height: 1;
+  margin-bottom: 0.25rem;
   letter-spacing: -0.04em;
-  margin-bottom: 1rem;
-  color: #EDEDED;
 }
 
-.subtitle {
-  font-size: clamp(1.2rem, 2vw, 1.4rem);
+.titleGroup p {
+  font-size: 1rem;
   color: #A1A1AA;
-  margin-bottom: 3rem;
-  font-weight: 400;
-  max-width: 500px;
 }
 
 .installBox {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  background: #18181B; /* slightly lighter than bg */
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+  background: #18181B;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.2s;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
 }
 
 .installBox:hover {
-  border-color: #EF4444;
-  box-shadow: 0 8px 32px rgba(239, 68, 68, 0.1);
+  background: rgba(239, 68, 68, 0.1);
 }
 
 .prompt {
@@ -79,184 +83,208 @@
 }
 
 .command {
-  color: #EDEDED;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 1.1rem;
-  margin-right: 2rem;
+  font-size: 1rem;
+  margin-right: 1.5rem;
 }
 
 .copyBtn {
-  background: rgba(255, 255, 255, 0.1);
+  background: #EF4444;
   border: none;
-  color: #EDEDED;
-  padding: 0.6rem 1.2rem;
+  color: #fff;
+  padding: 0.5rem 1rem;
   border-radius: 8px;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
 }
 
-.installBox:hover .copyBtn {
-  background: #EF4444;
-  color: #fff;
-}
-
-/* Divider */
-.divider {
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-}
-
-/* Sections */
-.sectionTitle {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #EDEDED;
-  margin-bottom: 2rem;
-  text-align: center;
-}
-
-/* Quick Start */
-.commandsGrid {
+/* CONTENT GRID */
+.contentGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: 1fr 2.5fr;
   gap: 1rem;
+  min-height: 0; /* allows children to shrink and not overflow */
 }
 
-.cmdCard {
-  background: #18181B;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 12px;
-  padding: 1.5rem;
-  text-align: center;
-  transition: transform 0.2s;
-}
-
-.cmdCard:hover {
-  transform: translateY(-2px);
-  border-color: rgba(239, 68, 68, 0.2);
-}
-
-.cmdHeader {
-  color: #A1A1AA;
-  font-size: 0.9rem;
-  margin-bottom: 1rem;
-  font-weight: 500;
-}
-
-.cmdCard code {
-  color: #EF4444;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 1rem;
-}
-
-/* Features */
-.featuresGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
-}
-
-.featureItem {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 1.5rem;
+/* CARD GENERAL */
+.card {
   background: rgba(24, 24, 27, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.03);
-  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: #EDEDED;
+}
+
+/* QUICK START */
+.cmdList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+  flex: 1;
+}
+
+.cmdItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cmdItem span {
+  font-size: 0.85rem;
+  color: #A1A1AA;
+}
+
+.cmdItem code {
+  background: #18181B;
+  color: #EF4444;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* FEATURES */
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1rem;
+}
+
+.features .card {
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem;
   transition: background 0.2s;
 }
 
-.featureItem:hover {
-  background: rgba(24, 24, 27, 0.8);
+.features .card:hover {
+  background: rgba(239, 68, 68, 0.05);
+  border-color: rgba(239, 68, 68, 0.2);
 }
 
-.iconBox {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.2);
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.features .card svg {
+  width: 24px;
+  height: 24px;
   color: #EF4444;
+  flex-shrink: 0;
 }
 
-.iconBox svg {
-  width: 20px;
-  height: 20px;
-}
-
-.featureItem h3 {
-  font-size: 1.1rem;
+.features .card h3 {
+  font-size: 1.05rem;
   font-weight: 600;
-  color: #EDEDED;
-  margin-bottom: 0.5rem;
-  line-height: 1.2;
+  margin-bottom: 0.2rem;
 }
 
-.featureItem p {
+.features .card p {
+  font-size: 0.85rem;
   color: #A1A1AA;
-  font-size: 0.95rem;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
-/* Footer */
+/* FOOTER */
 .footer {
-  text-align: center;
-  padding-bottom: 2rem;
-}
-
-.footerLinks {
+  background: rgba(24, 24, 27, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 1rem;
   display: flex;
-  align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+  align-items: center;
+  gap: 1.5rem;
 }
 
-.footerLinks a {
+.footer a {
   color: #A1A1AA;
   text-decoration: none;
-  font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   transition: color 0.2s;
 }
 
-.footerLinks a:hover {
+.footer a:hover {
   color: #EDEDED;
 }
 
-.separator {
+.footer span {
   color: #3F3F46;
 }
 
-.copyright {
-  color: #52525B;
-  font-size: 0.85rem;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .featuresGrid {
-    grid-template-columns: 1fr;
-  }
-  .installBox {
+/* RESPONSIVE FOR MOBILE (Must remain scroll-free) */
+@media (max-width: 900px) {
+  .header {
     flex-direction: column;
     padding: 1rem;
     gap: 1rem;
-    width: 100%;
   }
-  .command {
-    margin-right: 0;
+  .titleGroup h1 {
+    font-size: 1.5rem;
   }
-  .copyBtn {
+  .titleGroup p {
+    font-size: 0.85rem;
+  }
+  .logoBox {
+    width: 40px;
+    height: 40px;
+  }
+  .installBox {
     width: 100%;
+    justify-content: space-between;
+  }
+  
+  .contentGrid {
+    grid-template-columns: 1fr;
+    grid-template-rows: min-content 1fr;
+  }
+  
+  .cmdList {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+  .cmdItem code {
+    padding: 0.4rem 0.5rem;
+    font-size: 0.75rem;
+  }
+  
+  .features {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .features .card {
+    padding: 0.75rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .features .card p {
+    display: none; /* Hide descriptions to save space */
+  }
+  
+  .footer {
+    padding: 0.75rem;
+    gap: 0.5rem;
+  }
+  .footer a {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 450px) {
+  .cmdList {
+    flex-direction: column;
+  }
+  .features {
+    display: none; /* Hide features entirely on very tiny screens to avoid scrolling */
   }
 }
