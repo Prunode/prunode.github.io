@@ -1,90 +1,102 @@
 "use client";
+import { useState, useEffect, useRef } from "react";
 import styles from "./page.module.css";
-import { useState } from "react";
+
+type View = "home" | "features" | "install";
 
 export default function Home() {
-  const [copied, setCopied] = useState(false);
+  const [view, setView] = useState<View>("home");
+  const [input, setInput] = useState("");
+  const [mounted, setMounted] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText("npx prunode-scan .");
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  useEffect(() => {
+    setMounted(true);
+    if (inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, []);
+
+  const handleCommand = (cmd: string) => {
+    const normalized = cmd.toLowerCase().trim();
+    if (normalized === "features") setView("features");
+    else if (normalized === "install") setView("install");
+    else if (normalized === "home" || normalized === "clear") setView("home");
+    else if (normalized === "github") window.open("https://github.com/Prunode/Prunode", "_blank");
+    setInput("");
   };
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      handleCommand(input);
+    }
+  };
+
+  if (!mounted) return null;
 
   return (
     <main className={styles.main}>
-      {/* Background blobs for aesthetics */}
-      <div className={styles.blob1}></div>
-      <div className={styles.blob2}></div>
+      <div className={styles.particleBg}>
+        {/* Animated grid background */}
+        <div className={styles.grid}></div>
+        <div className={styles.glow}></div>
+      </div>
 
-      <nav className={styles.nav}>
-        <div className={styles.logo}>
-          <span className="gradient-text">Prunode</span>
-        </div>
-        <div className={styles.navLinks}>
-          <a href="#features">Features</a>
-          <a href="https://github.com/Prunode/Prunode" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </nav>
+      <div className={styles.interface}>
+        {view === "home" && (
+          <div className={`${styles.content} ${styles.fadeIn}`}>
+            <h1 className={styles.glitchText} data-text="PRUNODE">PRUNODE</h1>
+            <p className={styles.subtitle}>Execute commands to navigate the AST.</p>
+          </div>
+        )}
 
-      <section className={styles.hero}>
-        <div className={styles.heroBadge}>v1.0.0 Now Available</div>
-        <h1 className={styles.title}>
-          Eliminate Dead Code.<br />
-          <span className="gradient-text">Instantly.</span>
-        </h1>
-        <p className={styles.subtitle}>
-          The next-generation AST parser and monorepo analyzer designed to keep your Node.js and TypeScript projects incredibly clean and fast.
-        </p>
+        {view === "features" && (
+          <div className={`${styles.content} ${styles.fadeIn}`}>
+            <h2 className={styles.viewTitle}>/features</h2>
+            <ul className={styles.featureList}>
+              <li><span>[01]</span> Deep AST Parsing & Elimination</li>
+              <li><span>[02]</span> Native Monorepo Workspace Support</li>
+              <li><span>[03]</span> Instant CI/CD Workflow Checks</li>
+              <li><span>[04]</span> Blazing Fast Execution</li>
+            </ul>
+          </div>
+        )}
 
-        <div className={styles.ctaWrapper}>
-          <div className={styles.terminal} onClick={handleCopy}>
-            <span className={styles.prompt}>$</span>
-            <span className={styles.command}>npx prunode-scan .</span>
-            <button className={styles.copyBtn} aria-label="Copy command">
-              {copied ? (
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              ) : (
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-              )}
-            </button>
+        {view === "install" && (
+          <div className={`${styles.content} ${styles.fadeIn}`}>
+            <h2 className={styles.viewTitle}>/install</h2>
+            <div className={styles.codeBlock}>
+              <code>npm install -g prunode</code>
+              <code>prunode scan .</code>
+            </div>
+            <p className={styles.successMsg}>Ready to prune.</p>
           </div>
-          <div className={styles.heroActions}>
-            <a href="#features" className={styles.primaryBtn}>Explore Features</a>
-            <a href="https://github.com/Prunode/Prunode" className={styles.secondaryBtn}>View Source</a>
-          </div>
-        </div>
-      </section>
+        )}
 
-      <section id="features" className={styles.features}>
-        <h2 className={styles.sectionTitle}>Built for Scale</h2>
-        <div className={styles.grid}>
-          <div className={styles.card}>
-            <div className={styles.iconWrapper}>🔍</div>
-            <h3>Deep AST Parsing</h3>
-            <p>Understands your abstract syntax tree to find exactly where variables and imports are unused, ensuring zero false positives.</p>
+        <div className={styles.commandPalette}>
+          <div className={styles.inputWrapper}>
+            <span className={styles.prompt}>&gt;</span>
+            <input 
+              ref={inputRef}
+              type="text" 
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={onKeyDown}
+              className={styles.input}
+              placeholder="Type 'features', 'install', or 'github'..."
+              autoFocus
+              autoComplete="off"
+              spellCheck="false"
+            />
           </div>
-          <div className={styles.card}>
-            <div className={styles.iconWrapper}>📦</div>
-            <h3>Monorepo Native</h3>
-            <p>Built to understand NPM workspaces and complex package dependencies. Seamlessly analyzes cross-package imports.</p>
-          </div>
-          <div className={styles.card}>
-            <div className={styles.iconWrapper}>🤖</div>
-            <h3>CI/CD Ready</h3>
-            <p>Integrates flawlessly with GitHub Actions. Fail your pull requests instantly if dead code tries to sneak into main.</p>
-          </div>
-          <div className={styles.card}>
-            <div className={styles.iconWrapper}>⚡</div>
-            <h3>Blazing Fast</h3>
-            <p>Engineered for maximum performance, scanning massive codebases in milliseconds to save your team countless hours.</p>
+          <div className={styles.suggestions}>
+            <button onClick={() => handleCommand("features")}>features</button>
+            <button onClick={() => handleCommand("install")}>install</button>
+            <button onClick={() => handleCommand("github")}>github</button>
+            {view !== "home" && <button onClick={() => handleCommand("home")}>home</button>}
           </div>
         </div>
-      </section>
-
-      <footer className={styles.footer}>
-        <p>© {new Date().getFullYear()} Prunode. Open source software.</p>
-      </footer>
+      </div>
     </main>
   );
 }
